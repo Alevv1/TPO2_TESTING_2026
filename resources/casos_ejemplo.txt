@@ -1,0 +1,29 @@
+Casos de ejemplo del Conversor de Números Romanos
+====================================================
+
+Dominio válido: enteros del 1 al 3999.
+
+CASOS EXITOSOS
+--------------
+  1     -> I
+  4     -> IV
+  9     -> IX
+  58    -> LVIII
+  1994  -> MCMXCIV
+  2026  -> MMXXVI
+
+CASOS DE ERROR (deben lanzar excepción)
+---------------------------------------
+  0          -> ValueError (fuera de rango)
+  -5         -> ValueError (fuera de rango)
+  4000       -> ValueError (fuera de rango)
+  3.14       -> TypeError  (no es entero)
+  ""         -> ValueError (cadena vacía)
+  "ABC"      -> ValueError (caracteres no romanos)
+  "IIII"     -> ValueError (forma no canónica, debería ser IV)
+
+CASOS BORDE
+-----------
+  1     <-> I            (mínimo del dominio)
+  3999  <-> MMMCMXCIX    (máximo del dominio)
+  Roundtrip: roman_to_int(int_to_roman(n)) == n para todo n válido.
